@@ -15,6 +15,7 @@ public:
     void shtyp();
     int nrP();
     double nMes();
+    int nrS();
 };
 
 int main()
@@ -54,6 +55,12 @@ void student::shtyp() {
     }
     cout << "provime te kaluara me sukses: nrP=" << nrP() << "\n";
     cout << "nota mesatare e studentit: nMes=" << setprecision(3) << nMes() << "\n";
+    if (nrS() == 0) {
+        cout << "Urime ke kaluar kete semester";
+    }
+    else {
+        cout << "Nuk ke kaluar kete semester";
+    }
     cout << "\n\n";
 }
 
@@ -78,4 +85,13 @@ double student::nMes()
         nmes = s / nrP();
     }
     return nmes;
+}
+
+int student::nrS() {
+    nrP();
+    int numS = 0;
+    if (nrP() < 2) {
+        numS++;
+    }
+    return numS;
 }
