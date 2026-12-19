@@ -17,11 +17,23 @@ public:
     double nMes();
 };
 
+int maxMes(student studenti[], int n) {
+    int b = 0;
+    for (int i = 1; i < n;i++) {
+        if (studenti[i].nMes() > studenti[b].nMes())
+            b = i;
+    }return b;
+}
+
 int main()
 {
     student studenti[ns];
     for (int i = 0;i < ns;i++)
         studenti[i].shtyp();
+
+    int bb = maxMes(studenti, ns);
+    cout << "Studenti me mesataren me te larte:\n";
+    studenti[bb].shtyp();
 
     return 0;
 };
