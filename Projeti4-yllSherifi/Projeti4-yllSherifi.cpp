@@ -15,18 +15,13 @@ public:
     void shtyp();
     int nrP();
     double nMes();
-    string emriPlote();
 };
-
-void renditSipasMesatares(student s[], int n);
 
 int main()
 {
     student studenti[ns];
     for (int i = 0;i < ns;i++)
         studenti[i].shtyp();
-
-    renditSipasMesatares(studenti, ns);
 
     return 0;
 };
@@ -84,26 +79,4 @@ double student::nMes()
         nmes = s / nrP();
     }
     return nmes;
-}
-
-string student::emriPlote() {
-    return emri + " " + mbiemri;
-}
-
-// Rendit studentet nga mesatarja me e larte te ajo me e ulet
-void renditSipasMesatares(student s[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int max = i;
-        for (int j = i + 1; j < n; j++) {
-            if (s[j].nMes() > s[max].nMes())
-                max = j;
-        }
-        if (max != i)
-            swap(s[i], s[max]);
-    }
-
-    cout << "Renditja sipas mesatares\n";
-    for (int i = 0; i < n; i++) {
-        cout << i + 1 << ". " << s[i].emriPlote() << " - " << setprecision(3) << s[i].nMes() << "\n";
-    }
 }
